@@ -3,7 +3,11 @@
   const KEY = 'beincoin-demo-state-v1';
   const today = new Date().toISOString().slice(0, 10);
   const seed = {
-    settings: { minWithdrawal: 5, supportEmail: 'hello@beincoin.example', brand: 'beincoin' },
+    settings: { minWithdrawal: 5, supportEmail: 'hello@beincoin.example', brand: 'beincoin', withdrawalMethods: [
+      { id: 'paypal', name: 'PayPal', destinationLabel: 'البريد الإلكتروني', active: true },
+      { id: 'gift-card', name: 'بطاقة هدايا', destinationLabel: 'البريد الإلكتروني', active: true },
+      { id: 'wallet', name: 'محفظة رقمية', destinationLabel: 'عنوان المحفظة', active: true }
+    ] },
     user: { name: 'مستخدم beincoin', email: 'demo@beincoin.example', memberSince: '2026-12-01', country: 'مصر' },
     balance: 28.45,
     pending: 6.25,
