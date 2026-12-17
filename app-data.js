@@ -15,10 +15,10 @@
     referralEarnings: 16.40,
     streak: 7,
     walls: [
-      { id: 'wall-ayet', name: 'Ayet Studios', provider: 'Ayet', icon: '✦', tone: 'lime', active: true, offers: 42, payout: 'حتى $8.50', countries: 'متاح في 90+ دولة', description: 'استبيانات ومهام سريعة بمكافآت يومية.' },
-      { id: 'wall-cpx', name: 'CPX Research', provider: 'CPX', icon: '◎', tone: 'purple', active: true, offers: 28, payout: 'حتى $4.20', countries: 'متاح في 70+ دولة', description: 'استبيانات رأي من شركاء بحث موثوقين.' },
-      { id: 'wall-offer', name: 'OfferToro', provider: 'OfferToro', icon: '◈', tone: 'orange', active: true, offers: 36, payout: 'حتى $12.00', countries: 'متاح في 110+ دولة', description: 'ألعاب وتطبيقات وعروض تسجيل متنوعة.' },
-      { id: 'wall-adgem', name: 'AdGem', provider: 'AdGem', icon: '◆', tone: 'blue', active: false, offers: 19, payout: 'حتى $6.75', countries: 'حسب الدولة', description: 'حائط احتياطي يمكن تفعيله من الإدارة.' }
+      { id: 'wall-ayet', name: 'Ayet Studios', provider: 'Ayet', icon: '✦', tone: 'lime', active: true, offers: 42, payout: 'حتى $8.50', countries: 'متاح في 90+ دولة', url: '', description: 'استبيانات ومهام سريعة بمكافآت يومية.' },
+      { id: 'wall-cpx', name: 'CPX Research', provider: 'CPX', icon: '◎', tone: 'purple', active: true, offers: 28, payout: 'حتى $4.20', countries: 'متاح في 70+ دولة', url: '', description: 'استبيانات رأي من شركاء بحث موثوقين.' },
+      { id: 'wall-offer', name: 'OfferToro', provider: 'OfferToro', icon: '◈', tone: 'orange', active: true, offers: 36, payout: 'حتى $12.00', countries: 'متاح في 110+ دولة', url: '', description: 'ألعاب وتطبيقات وعروض تسجيل متنوعة.' },
+      { id: 'wall-adgem', name: 'AdGem', provider: 'AdGem', icon: '◆', tone: 'blue', active: false, offers: 19, payout: 'حتى $6.75', countries: 'حسب الدولة', url: '', description: 'حائط احتياطي يمكن تفعيله من الإدارة.' }
     ],
     offers: [
       { id: 'offer-1', title: 'شارك رأيك في استبيان قصير', provider: 'Ayet Studios', type: 'استبيان', reward: 1.25, time: '5 دقائق', active: true, featured: true },
