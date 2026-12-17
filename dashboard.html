@@ -30,7 +30,7 @@
   function updateMember(){const m=member();document.getElementById('member-name').textContent=m.name;document.getElementById('member-email').textContent=m.email;document.getElementById('member-avatar').textContent=(m.name.trim()[0]||'ب').toUpperCase();}
   const defaultWithdrawalMethods=[{id:'paypal',name:'PayPal',destinationLabel:'البريد الإلكتروني',active:true},{id:'gift-card',name:'بطاقة هدايا',destinationLabel:'البريد الإلكتروني',active:true},{id:'wallet',name:'محفظة رقمية',destinationLabel:'عنوان المحفظة',active:true}];
   function withdrawalMethods(s){return (Array.isArray(s.settings.withdrawalMethods)?s.settings.withdrawalMethods:defaultWithdrawalMethods).filter(m=>m.active);}
-  function safeUrl(value){try{const url=new URL(String(value||''),location.href);return ['http:','https:'].includes(url.protocol)?url.href:''}catch(_){return ''}}
+  function safeUrl(value){const raw=String(value||'').trim();if(!raw)return '';try{const url=new URL(raw,location.href);return ['http:','https:'].includes(url.protocol)?url.href:''}catch(_){return ''}}
   const viewNames={offerwalls:'حوائط العروض',offers:'كل العروض',withdrawals:'السحوبات',referrals:'الإحالات',support:'الدعم'};
   function status(value){const map={pending:['قيد الانتظار','pending'],processing:['قيد المعالجة','processing'],completed:['مكتمل','completed'],rejected:['مرفوض','rejected'],sent:['تم الإرسال','sent']};const item=map[value]||[value,value];return `<span class="status ${item[1]}">${item[0]}</span>`}
   function header(title,desc,action=''){return `<div class="page-heading"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
