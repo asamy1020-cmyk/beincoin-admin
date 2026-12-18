@@ -52,14 +52,54 @@
     ]
   };
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
-  function getState() {
-    try { const saved = localStorage.getItem(KEY); return saved ? Object.assign(clone(seed), JSON.parse(saved)) : clone(seed); }
-    catch (_) { return clone(seed); }
+  function normalize(state) {
+    const base = clone(seed);
+    const saved = state && typeof state === 'object' ? state : {};
+    const out = Object.assign(base, saved);
+    out.settings = Object.assign(clone(seed.settings), saved.settings && typeof saved.settings === 'object' ? saved.settings : {});
+    if (!Array.isArray(out.settings.withdrawalMethods)) out.settings.withdrawalMethods = clone(seed.settings.withdrawalMethods);
+    out.settings.minWithdrawal = Number(out.settings.minWithdrawal) > 0 ? Number(out.settings.minWithdrawal) : seed.settings.minWithdrawal;
+    if (!out.settings.supportEmail) out.settings.supportEmail = seed.settings.supportEmail;
+    if (!out.settings.brand) out.settings.brand = seed.settings.brand;
+    out.user = Object.assign(clone(seed.user), saved.user && typeof saved.user === 'object' ? saved.user : {});
+    out.walls = (Array.isArray(saved.walls) ? saved.walls : clone(seed.walls)).map(function (w) {
+      return Object.assign({ id: '', name: '', provider: '', icon: '✦', tone: 'lime', active: false, offers: 0, payout: '', countries: '', url: '', description: '' }, w);
+    });
+    out.offers = Array.isArray(saved.offers) ? saved.offers : clone(seed.offers);
+    out.activities = Array.isArray(saved.activities) ? saved.activities : clone(seed.activities);
+    out.withdrawals = Array.isArray(saved.withdrawals) ? saved.withdrawals : clone(seed.withdrawals);
+    out.payments = Array.isArray(saved.payments) ? saved.payments : clone(seed.payments);
+    out.users = Array.isArray(saved.users) ? saved.users : clone(seed.users);
+    ['balance', 'pending', 'lifetime', 'referralEarnings', 'streak'].forEach(function (key) {
+      out[key] = Number.isFinite(Number(out[key])) ? Number(out[key]) : seed[key];
+    });
+    return out;
   }
-  function saveState(state) { localStorage.setItem(KEY, JSON.stringify(state)); window.dispatchEvent(new CustomEvent('beincoin:updated')); return state; }
+  function getState() {
+    try { const saved = localStorage.getItem(KEY); return normalize(saved ? JSON.parse(saved) : null); }
+    catch (_) { return normalize(null); }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (_) { /* storage may be full or blocked; keep UI usable */ }
+    try { window.dispatchEvent(new CustomEvent('beincoin:updated')); } catch (_) { /* ignore */ }
+    return state;
+  }
   function money(value) { return '$' + Number(value || 0).toFixed(2); }
-  function dateLabel(value) { try { return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value + 'T12:00:00')); } catch (_) { return value; } }
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dateLabel(value) {
+    if (!value) return '';
+    try {
+      const raw = String(value);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw + 'T12:00:00') : new Date(raw);
+      if (isNaN(date.getTime())) return raw;
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+    } catch (_) { return String(value); }
+  }
   function esc(value) { return String(value ?? '').replace(/[&<>'"]/g, function (char) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]; }); }
   function uid(prefix) { return prefix + '-' + Math.random().toString(36).slice(2, 8).toUpperCase(); }
-  window.Beincoin = { KEY, seed, clone, getState, saveState, money, dateLabel, esc, uid };
+  window.Beincoin = { KEY, seed, clone, normalize, getState, saveState, money, today: todayISO, dateLabel, esc, uid };
 })();
